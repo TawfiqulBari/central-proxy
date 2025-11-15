@@ -1,0 +1,78 @@
+# Central Reverse Proxy Configuration
+# Email for Let's Encrypt
+{
+    email tawfiqulbari@gmail.com
+    admin :2019
+}
+
+# Pocketgallery Application
+pocketgallery.tawfiqulbari.work {
+    reverse_proxy /api/* gallery-api:8000
+    reverse_proxy gallery-web:3000
+}
+
+minio.pocketgallery.tawfiqulbari.work {
+    reverse_proxy gallery-minio:9001
+}
+
+minio-api.pocketgallery.tawfiqulbari.work {
+    reverse_proxy gallery-minio:9000
+}
+
+# Tasklists Application
+tasklists.tawfiqulbari.work {
+    reverse_proxy /api/* tasklists-5-api-1:8000
+    reverse_proxy tasklists-5-web-1:3000
+}
+
+# Dup-Checker Application
+dup-checker.tawfiqulbari.work {
+    reverse_proxy dup-checker-web:8080
+}
+
+# NoteApp Application
+noteapp.tawfiqulbari.work {
+    reverse_proxy /ai/* noteapp-01-ai-1:8000
+    reverse_proxy /ocr/* noteapp-01-ocr-1:8001
+    reverse_proxy /ws/* noteapp-01-ws-1:1234
+    # Add default route for frontend if it exists
+    # reverse_proxy noteapp-frontend:PORT
+}
+
+meilisearch.noteapp.tawfiqulbari.work {
+    reverse_proxy noteapp-01-meilisearch-1:7700
+}
+
+minio.noteapp.tawfiqulbari.work {
+    reverse_proxy noteapp-01-minio-1:9001
+}
+
+minio-api.noteapp.tawfiqulbari.work {
+    reverse_proxy noteapp-01-minio-1:9000
+}
+
+# Sales Pipeline Application
+sales.tawfiqulbari.work {
+    reverse_proxy /api/* salesapp-api:8000
+    reverse_proxy salesapp-frontend:80
+}
+
+vault.sales.tawfiqulbari.work {
+    reverse_proxy salesapp-vault:8200
+}
+
+prometheus.sales.tawfiqulbari.work {
+    reverse_proxy salesapp-prometheus:9090
+}
+
+grafana.sales.tawfiqulbari.work {
+    reverse_proxy salesapp-grafana:3000
+}
+
+minio.sales.tawfiqulbari.work {
+    reverse_proxy salesapp-minio:9001
+}
+
+minio-api.sales.tawfiqulbari.work {
+    reverse_proxy salesapp-minio:9000
+}
